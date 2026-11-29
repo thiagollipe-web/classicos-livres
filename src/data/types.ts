@@ -15,6 +15,7 @@ export type Book = {
   originalYear: string; // texto: "1899", "séc. II"
   language: "pt-BR" | "en" | "pt-PT";
   category: string;
+  origin: "Brasil" | "Portugal" | "Rússia" | "Internacional";
   tags: string[];
   description: string;
   coverColor: string;

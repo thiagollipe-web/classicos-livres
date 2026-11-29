@@ -27,6 +27,17 @@ body { background: var(--background); color: var(--foreground); font-family: var
 ::selection { background: var(--accent); color: #000; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
+/* hero com textura de biblioteca */
+.hero { background: radial-gradient(1200px 500px at 80% -10%, rgba(245, 197, 24, .12), transparent 60%), radial-gradient(900px 500px at 0% 0%, rgba(143, 209, 176, .10), transparent 55%), var(--background); }
+
+/* chips de seção e filtros */
+.chip { display: inline-block; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: .55rem 1rem; font-size: .85rem; transition: background .3s, color .3s, border-color .3s; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip-active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+
+/* cartões de estatísticas */
+.stat { border: 1px solid rgba(255, 255, 255, .15); border-radius: 1rem; padding: 1.5rem; background: var(--card); }
+
 /* tipografia de impacto */
 .display { font-family: var(--font-serif); font-weight: 700; line-height: .86; letter-spacing: -.04em; font-size: clamp(2.6rem, 12.5vw, 14rem); white-space: nowrap; }
 .display .line { display: block; overflow: hidden; padding-top: .18em; margin-top: -.18em; }

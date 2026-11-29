@@ -13,7 +13,10 @@ export const viewport: Viewport = { themeColor: "#0C0E0D" };
 
 const nav = [
   { href: "/biblioteca", label: "Obras" },
-  { href: "/offline", label: "Downloads" },
+  { href: "/biblioteca?origem=Brasil", label: "Brasileira" },
+  { href: "/biblioteca?origem=Rússia", label: "Russa" },
+  { href: "/biblioteca?categoria=Terror", label: "Terror" },
+  { href: "/biblioteca?categoria=Fantasia", label: "Fantasia" },
   { href: "/sobre", label: "Sobre" },
 ];
 
@@ -33,7 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </header>
           <main>{children}</main>
           <footer className="mx-auto max-w-[1500px] px-5 py-16 text-sm text-muted">
-            <p>Resumos originais · obras em domínio público · sem cadastro, sem anúncios.</p>
+            <p>Resumos originais · 84 obras em domínio público · literatura brasileira, russa e internacional · sem cadastro, sem anúncios.</p>
+            <p className="mt-2"><Link href="/biblioteca?origem=Brasil" className="hover:underline">Brasileira</Link> · <Link href="/biblioteca?origem=Rússia" className="hover:underline">Russa</Link> · <Link href="/biblioteca?categoria=Terror" className="hover:underline">Terror</Link> · <Link href="/biblioteca?categoria=Fantasia" className="hover:underline">Fantasia</Link> · <Link href="/sobre" className="hover:underline">Sobre o projeto</Link></p>
           </footer>
           <PlayerBar />
         </PlayerProvider>
