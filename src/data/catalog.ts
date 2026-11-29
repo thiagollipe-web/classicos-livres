@@ -1,5 +1,6 @@
 import type { Book, SummaryBlock } from "./types";
 import { summaries } from "./summaries";
+import { withBase } from "@/lib/site";
 
 type Row = [
   slug: string, title: string, author: string, death: number | null, year: string,
@@ -119,7 +120,7 @@ function build(r: Row): Book {
     sourceName: "Project Gutenberg / Domínio Público", sourceUrl: GUT(query), license: "Domínio Público",
     publicDomainNote: note, summary: blocks, fullTextUrl: GUT(query),
     audio: MP3[slug]
-      ? { summaryMp3Url: `/audio/${slug}-resumo.mp3`, durationSeconds: MP3[slug].seconds, narrator: MP3[slug].narrator, voiceType: "neural" }
+      ? { summaryMp3Url: withBase(`/audio/${slug}-resumo.mp3`), durationSeconds: MP3[slug].seconds, narrator: MP3[slug].narrator, voiceType: "neural" }
       : { durationSeconds: Math.round((words / WORDS_PER_MIN_LISTEN) * 60), narrator: "Voz do aparelho", voiceType: "natural" },
   };
 }

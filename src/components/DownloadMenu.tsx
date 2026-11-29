@@ -6,6 +6,7 @@ import { buildEpub } from "@/lib/epub";
 import { fileName, saveBlob, summaryPdf, summaryText } from "@/lib/export";
 import { fmtBytes } from "@/lib/format";
 import { getDownload, removeDownload, saveDownload } from "@/lib/store";
+import { withBase } from "@/lib/site";
 
 const btn = "flex items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-medium transition hover:border-accent hover:text-accent";
 
@@ -31,7 +32,7 @@ export function DownloadMenu({ book }: { book: Book }) {
         blob = await r.blob();
       }
       // páginas entram no cache do service worker ao serem buscadas
-      await Promise.all([`/obra/${book.slug}`, `/obra/${book.slug}/ler`].map((u) => fetch(u)));
+      await Promise.all([withBase(`/obra/${book.slug}`), withBase(`/obra/${book.slug}/ler`)].map((u) => fetch(u)));
       await saveDownload({ slug: book.slug, title: book.title, mp3: blob, bytes: blob?.size ?? 0, savedAt: Date.now() });
       setOffline(true); setMsg("Disponível offline.");
     } catch (e) {

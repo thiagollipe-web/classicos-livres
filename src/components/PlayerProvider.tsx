@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Book } from "@/data/types";
 import { catalog } from "@/data/catalog";
 import { addListened, getDownload, getProgress, patchProgress } from "@/lib/store";
+import { withBase } from "@/lib/site";
 
 type Mode = "mp3" | "speech";
 type Ctx = {
@@ -171,7 +172,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     if (!book || !("mediaSession" in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: book.title, artist: book.author, album: "Clássicos Livres",
-      artwork: [{ src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }],
+      artwork: [{ src: withBase("/icons/icon-512.png"), sizes: "512x512", type: "image/png" }],
     });
     navigator.mediaSession.playbackState = playing ? "playing" : "paused";
     const h = navigator.mediaSession;

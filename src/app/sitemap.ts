@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { catalog } from "@/data/catalog";
+import { SITE_URL } from "@/lib/site";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://classicoslivres.app";
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/biblioteca", "/sobre"].map((p) => ({ url: `${BASE}${p}` }));
-  return [...pages, ...catalog.map((b) => ({ url: `${BASE}/obra/${b.slug}` }))];
+  const pages = ["/", "/biblioteca/", "/sobre/"].map((p) => ({ url: `${SITE_URL}${p}` }));
+  return [...pages, ...catalog.map((b) => ({ url: `${SITE_URL}/obra/${b.slug}/` }))];
 }

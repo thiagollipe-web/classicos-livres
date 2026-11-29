@@ -11,6 +11,8 @@
 
 PWA em pt-BR com resumos originais de **84 clássicos em domínio público**. Next.js 16 + Tailwind 4, sem backend, sem login, sem anúncios. Funciona offline depois da primeira visita.
 
+🌐 **Site no ar:** https://thiagollipe-web.github.io/classicos-livres — deploy automático no GitHub Pages a cada push na `main` (`.github/workflows/deploy-pages.yml`, export estático com `basePath: /classicos-livres`).
+
 ## ✨ O que tem aqui
 
 | Seção | Obras | Exemplos |
