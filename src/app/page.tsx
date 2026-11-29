@@ -1,69 +1,97 @@
-import Image from "next/image";
+import Link from "next/link";
+import { catalog } from "@/data/catalog";
+import { BookCover } from "@/components/BookCover";
+import { InstallPWAButton } from "@/components/InstallPWAButton";
+import { Reveal } from "@/components/Reveal";
+
+const Letters = ({ text, offset = 0 }: { text: string; offset?: number }) => (
+  <>{[...text].map((ch, i) => <span key={i} className="letter" style={{ "--i": i + offset } as React.CSSProperties} aria-hidden>{ch}</span>)}</>
+);
 
 export default function Home() {
+  const marquee = [...catalog, ...catalog];
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-10 pt-28">
+        <div className="mx-auto w-full max-w-[1500px]">
+          <p className="eyebrow mb-6">Biblioteca viva · {catalog.length} clássicos · PDF · EPUB · áudio</p>
+          <h1 className="display" aria-label="Clássicos Livres">
+            <span className="line"><Letters text="CLÁSSICOS" /></span>
+            <span className="line italic text-accent"><Letters text="LIVRES" offset={9} /></span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
+            <p className="max-w-md text-lg text-muted">Os grandes livros da humanidade, resumidos em português para ler, ouvir e levar no bolso. Baixe em PDF ou EPUB, com capa e sumário.</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/biblioteca" className="rounded-full bg-accent px-7 py-4 font-semibold text-black transition hover:scale-105">Explorar as obras</Link>
+              <InstallPWAButton />
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <svg className="spin absolute right-6 top-24 hidden h-36 w-36 md:block" viewBox="0 0 120 120" aria-hidden>
+          <defs><path id="c" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
+          <text fill="#f5c518" fontSize="11" letterSpacing="3"><textPath href="#c">PDF • EPUB • ÁUDIO • GRÁTIS • </textPath></text>
+        </svg>
+      </section>
+
+      <div className="overflow-hidden border-y border-white/15 py-5" aria-hidden>
+        <div className="marquee font-serif text-3xl italic">
+          {marquee.map((b, i) => <span key={i} className="px-6">{b.title} <span className="text-accent">✦</span></span>)}
         </div>
-      </main>
-    </div>
+      </div>
+
+      <section className="mx-auto max-w-[1500px] px-5 py-28">
+        <Reveal><p className="eyebrow">Manifesto</p></Reveal>
+        <Reveal delay={100}><p className="mt-6 max-w-5xl font-serif text-4xl leading-[1.1] tracking-tight md:text-6xl">
+          O que sobrevive a séculos merece ser <em className="text-accent">fácil de ler</em>. Resumos originais, fontes à vista, nenhuma obra com direitos vigentes.</p></Reveal>
+      </section>
+
+      <section aria-labelledby="estante" className="py-10">
+        <div className="mx-auto flex max-w-[1500px] items-end justify-between px-5">
+          <h2 id="estante" className="font-serif text-4xl font-bold tracking-tight md:text-6xl">Estante</h2>
+          <p className="eyebrow">role →</p>
+        </div>
+        <ul className="shelf mt-10 flex gap-6 overflow-x-auto px-5 pb-10">
+          {catalog.map((b) => (
+            <li key={b.id} className="w-56 shrink-0 md:w-64">
+              <Link href={`/obra/${b.slug}`} className="tilt block" aria-label={`${b.title}, ${b.author}`}><BookCover book={b} /></Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="indice" className="mx-auto max-w-[1500px] px-5 py-24">
+        <h2 id="indice" className="eyebrow mb-6">Índice completo</h2>
+        <ol className="border-t border-white/20">
+          {catalog.map((b, i) => (
+            <li key={b.id} className="border-b border-white/20">
+              <Link href={`/obra/${b.slug}`} style={{ "--rowc": b.coverColor } as React.CSSProperties} className="row flex items-baseline gap-4 px-2 py-5 md:gap-8">
+                <span className="w-8 text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex-1 font-serif text-2xl font-semibold tracking-tight md:text-5xl">{b.title}</span>
+                <span className="hidden text-sm md:block">{b.author}</span>
+                <span className="hidden w-24 text-right text-sm text-muted md:block">{b.originalYear}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="dl" className="bg-accent py-24 text-black">
+        <div className="mx-auto grid max-w-[1500px] gap-12 px-5 md:grid-cols-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[.22em]">Leve com você</p>
+            <h2 id="dl" className="mt-4 font-serif text-5xl font-bold leading-[.95] tracking-tight md:text-7xl">PDF e EPUB com capa e sumário.</h2>
+            <p className="mt-6 max-w-md text-lg">Cada resumo vira um livro de verdade: capa tipográfica, sumário navegável, capítulos e página de fonte e licença. Abra no Kindle, Apple Books, Kobo ou imprima.</p>
+            <Link href="/biblioteca" className="mt-8 inline-block rounded-full bg-black px-7 py-4 font-semibold text-white transition hover:scale-105">Escolher uma obra</Link>
+          </div>
+          <Reveal className="flex items-center justify-center gap-6">
+            <div className="w-40 -rotate-6 md:w-52"><BookCover book={catalog[0]} /></div>
+            <div className="w-40 rotate-3 rounded-sm bg-white p-4 text-xs shadow-2xl md:w-52" aria-hidden>
+              <p className="font-serif text-base font-bold">Sumário</p>
+              {catalog[0].summary.map((s, i) => <p key={s.id} className="mt-2 flex justify-between border-b border-black/20 pb-1"><span className="truncate pr-2">{i + 1}. {s.title}</span><span>{i + 3}</span></p>)}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }

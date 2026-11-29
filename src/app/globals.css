@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0c0e0d;
+  --foreground: #f2ece0;
+  --card: #151917;
+  --muted: #a9a79f;
+  --brand: #8fd1b0;      /* texto/linhas em verde claro sobre fundo escuro */
+  --green: #1e4d3b;      /* fundos verdes */
+  --accent: #f5c518;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-green: var(--green);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: #000; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* tipografia de impacto */
+.display { font-family: var(--font-serif); font-weight: 700; line-height: .86; letter-spacing: -.04em; font-size: clamp(2.6rem, 12.5vw, 14rem); white-space: nowrap; }
+.display .line { display: block; overflow: hidden; padding-top: .18em; margin-top: -.18em; }
+.eyebrow { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+/* revelação por letra no hero */
+.letter { display: inline-block; opacity: 0; transform: translateY(70%) rotate(4deg); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 55ms + 150ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* revelação ao rolar */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+.marquee { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.spin { animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* linha do índice: preenchimento de cor ao passar o mouse */
+.row { background: linear-gradient(var(--rowc), var(--rowc)) no-repeat left / 0% 100%; transition: background-size .5s cubic-bezier(.2,.8,.2,1), color .3s; }
+.row:hover, .row:focus-visible { background-size: 100% 100%; color: #fff; }
+
+.shelf { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.shelf > * { scroll-snap-align: start; }
+.tilt { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.tilt:hover { transform: translateY(-14px) rotate(-1.5deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .letter, .reveal { animation: none; opacity: 1; transform: none; transition: none; }
+  .marquee, .spin { animation: none; }
+  .tilt:hover { transform: none; }
 }
