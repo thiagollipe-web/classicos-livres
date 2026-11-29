@@ -20,7 +20,7 @@ export const sections: Section[] = [
   {
     id: "russa",
     title: "Literatura russa",
-    subtitle: "Tolstói, Dostoiévski, Gogol, Tchekhov, Pushkin e Turguêniev — a alma russa em 15 obras.",
+    subtitle: "Tolstói, Dostoiévski, Gogol, Tchekhov, Pushkin, Turguêniev e Bulgakov — a alma russa em 16 obras.",
     filter: (b) => b.origin === "Rússia",
     href: "/biblioteca?origem=Rússia",
   },
@@ -41,16 +41,30 @@ export const sections: Section[] = [
   {
     id: "fantasia",
     title: "Fantasia e aventura",
-    subtitle: "Alice, Oz, Peter Pan, Gulliver, Verne e Stevenson — mundos impossíveis, viagens reais.",
+    subtitle: "Alice, Oz, Peter Pan, Gulliver, Verne, Stevenson, Grimm, Burroughs e Lobato — mundos impossíveis, viagens reais.",
     filter: (b) => b.category === "Fantasia" || b.category === "Aventura" || b.category === "Ficção científica",
     href: "/biblioteca?categoria=Fantasia",
   },
   {
     id: "misterio",
     title: "Mistério",
-    subtitle: "Sherlock Holmes, Dupin e o Cão dos Baskerville — o método contra o impossível.",
+    subtitle: "Sherlock Holmes, Dupin, Padre Brown e o Cão dos Baskerville — o método contra o impossível.",
     filter: (b) => b.category === "Mistério",
     href: "/biblioteca?categoria=Mistério",
+  },
+  {
+    id: "suspense",
+    title: "Suspense policial",
+    subtitle: "Leroux, Leblanc, Conan Doyle e Chesterton — quartos trancados, ladrões elegantes e vinganças antigas.",
+    filter: (b) => b.category === "Suspense policial",
+    href: "/biblioteca?categoria=Suspense policial",
+  },
+  {
+    id: "realismo-magico",
+    title: "Realismo mágico",
+    subtitle: "Bulgakov, Mário de Andrade e Machado de Assis — quando o impossível entra na vida comum.",
+    filter: (b) => b.category === "Realismo mágico",
+    href: "/biblioteca?categoria=Realismo mágico",
   },
   {
     id: "pensamento",

@@ -1,15 +1,15 @@
 # 📚 Clássicos Livres
 
-> **84 clássicos em domínio público, resumidos em português — para ler, ouvir e baixar. Grátis, para sempre.**
+> **108 clássicos em domínio público, resumidos em português — para ler, ouvir e baixar. Grátis, para sempre.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38BDF8)](https://tailwindcss.com/)
 [![PWA](https://img.shields.io/badge/PWA-offline-green)](https://web.dev/progressive-web-apps/)
 [![Licença](https://img.shields.io/badge/licença-MIT-blue)](LICENSE)
-[![Obras](https://img.shields.io/badge/obras-84-f5c518)](src/data/catalog.ts)
+[![Obras](https://img.shields.io/badge/obras-108-f5c518)](src/data/catalog.ts)
 
-PWA em pt-BR com resumos originais de **84 clássicos em domínio público**. Next.js 16 + Tailwind 4, sem backend, sem login, sem anúncios. Funciona offline depois da primeira visita.
+PWA em pt-BR com resumos originais de **108 clássicos em domínio público**. Next.js 16 + Tailwind 4, sem backend, sem login, sem anúncios. Funciona offline depois da primeira visita.
 
 🌐 **Site no ar:** https://thiagollipe-web.github.io/classicos-livres — deploy automático no GitHub Pages a cada push na `main` (`.github/workflows/deploy-pages.yml`, export estático com `basePath: /classicos-livres`).
 
@@ -17,13 +17,15 @@ PWA em pt-BR com resumos originais de **84 clássicos em domínio público**. Ne
 
 | Seção | Obras | Exemplos |
 | --- | ---: | --- |
-| 🇧🇷 Literatura brasileira | 20 | Dom Casmurro, Senhora, O Cortiço, Os Sertões |
-| 🇷🇺 Literatura russa | 15 | Crime e Castigo, Anna Karenina, Os Irmãos Karamazov |
+| 🇧🇷 Literatura brasileira | 23 | Dom Casmurro, Senhora, O Cortiço, Macunaíma |
+| 🇷🇺 Literatura russa | 16 | Crime e Castigo, Anna Karenina, O Mestre e Margarida |
 | 🇵🇹 Literatura portuguesa | 5 | Os Maias, A Cidade e as Serras, Os Lusíadas |
-| 🌍 Literatura internacional | 44 | Jane Eyre, Dom Quixote, Os Miseráveis, Ilíada |
-| 👻 Terror | 8 | Drácula, Frankenstein, Carmilla, O Horla |
-| 🧚 Fantasia e aventura | 17 | Alice, O Mágico de Oz, Verne, Stevenson, Wells |
-| 🔍 Mistério | 3 | Sherlock Holmes, Dupin, O Cão dos Baskerville |
+| 🌍 Literatura internacional | 64 | Jane Eyre, Dom Quixote, Os Miseráveis, Ilíada |
+| 👻 Terror | 9 | Drácula, Frankenstein, Carmilla, O Homem da Areia |
+| 🧚 Fantasia e aventura | 25 | Alice, O Mágico de Oz, Verne, Grimm, Lobato |
+| 🔍 Mistério | 9 | Sherlock Holmes, Dupin, Padre Brown, Edwin Drood |
+| 🕵️ Suspense policial | 6 | O Quarto Amarelo, Arsène Lupin, Um Estudo em Vermelho |
+| 🪄 Realismo mágico | 3 | O Mestre e Margarida, Macunaíma, O Alienista |
 | 🧠 Filosofia, poesia e épico | 12 | O Príncipe, Meditações, A Arte da Guerra, Fausto |
 
 - **Ler** — resumos em capítulos, com ideia-chave em cada bloco
