@@ -4,6 +4,7 @@ import "./globals.css";
 import { PlayerProvider } from "@/components/PlayerProvider";
 import { PlayerBar } from "@/components/PlayerBar";
 import { SWRegister } from "@/components/SWRegister";
+import { catalog } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: { default: "Clássicos Livres", template: "%s · Clássicos Livres" },
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </header>
           <main>{children}</main>
           <footer className="mx-auto max-w-[1500px] px-5 py-16 text-sm text-muted">
-            <p>Resumos originais · 84 obras em domínio público · literatura brasileira, russa e internacional · sem cadastro, sem anúncios.</p>
+            <p>Resumos originais · {catalog.length} obras em domínio público · literatura brasileira, russa e internacional · sem cadastro, sem anúncios.</p>
             <p className="mt-2"><Link href="/biblioteca?origem=Brasil" className="hover:underline">Brasileira</Link> · <Link href="/biblioteca?origem=Rússia" className="hover:underline">Russa</Link> · <Link href="/biblioteca?categoria=Terror" className="hover:underline">Terror</Link> · <Link href="/biblioteca?categoria=Fantasia" className="hover:underline">Fantasia</Link> · <Link href="/sobre" className="hover:underline">Sobre o projeto</Link></p>
           </footer>
           <PlayerBar />

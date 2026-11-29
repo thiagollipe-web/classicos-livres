@@ -15,14 +15,17 @@ export function Library({ books, categories, origins }: { books: Book[]; categor
   const [origin, setOrigin] = useState(params.get("origem") ?? "");
   const [lang, setLang] = useState("");
   const [sort, setSort] = useState("az");
+  // ?secao=<id> aplica o filtro da seção (que pode agregar várias categorias/origens),
+  // então o número anunciado no link "Ver as N" é o mesmo que a biblioteca entrega.
+  const secao = sections.find((s) => s.id === (params.get("secao") ?? ""));
 
   const list = useMemo(() => {
     const nq = norm(q);
     const out = books.filter((b) =>
-      (!cat || b.category === cat) && (!origin || b.origin === origin) && (!lang || b.language === lang) &&
+      (!secao || secao.filter(b)) && (!cat || b.category === cat) && (!origin || b.origin === origin) && (!lang || b.language === lang) &&
       (!nq || norm(`${b.title} ${b.author} ${b.category} ${b.origin}`).includes(nq)));
     return sort === "az" ? [...out].sort((a, b) => a.title.localeCompare(b.title, "pt")) : out;
-  }, [books, q, cat, origin, lang, sort]);
+  }, [books, q, cat, origin, lang, sort, secao]);
 
   const field = "rounded-full border border-white/25 bg-card px-4 py-3";
   return (
@@ -30,7 +33,7 @@ export function Library({ books, categories, origins }: { books: Book[]; categor
       <h1 id="lib-h" className="font-serif text-5xl font-bold tracking-tight md:text-8xl">Todas as obras</h1>
       <p className="mt-3 max-w-2xl text-muted">Literatura brasileira, russa e internacional, terror, fantasia, mistério e filosofia — {books.length} clássicos em domínio público, grátis e sem cadastro.</p>
       <nav aria-label="Seções" className="mt-6 flex flex-wrap gap-2">
-        <Link href="/biblioteca" className={`chip ${!origin && !cat ? "chip-active" : ""}`}>Todas · {books.length}</Link>
+        <Link href="/biblioteca" className={`chip ${!origin && !cat && !secao ? "chip-active" : ""}`}>Todas · {books.length}</Link>
         {sections.map((s) => (
           <Link key={s.id} href={s.href} className="chip">{s.title} · {books.filter(s.filter).length}</Link>
         ))}
@@ -53,7 +56,7 @@ export function Library({ books, categories, origins }: { books: Book[]; categor
           <select value={lang} onChange={(e) => setLang(e.target.value)} className={`${field} ml-2 py-2 text-sm`}>
             <option value="">Todos</option><option value="pt-BR">Português (BR)</option><option value="pt-PT">Português (PT)</option><option value="en">Inglês</option></select></label>
         <p className="text-sm text-muted" aria-live="polite">{list.length} obra(s)</p>
-        {(q || cat || origin || lang) && <button type="button" onClick={() => { setQ(""); setCat(""); setOrigin(""); setLang(""); }} className="text-sm underline underline-offset-4 hover:text-accent">Limpar filtros</button>}
+        {(q || cat || origin || lang || secao) && <Link href="/biblioteca" className="text-sm underline underline-offset-4 hover:text-accent">Limpar filtros</Link>}
       </div>
       {list.length === 0 ? (
         <p className="mt-10 text-center text-muted">Nenhum clássico encontrado. Tente outro nome ou limpe os filtros.</p>

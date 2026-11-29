@@ -25,8 +25,8 @@ PWA em pt-BR com resumos originais de **108 clássicos em domínio público**. N
 | 🧚 Fantasia e aventura | 25 | Alice, O Mágico de Oz, Verne, Grimm, Lobato |
 | 🔍 Mistério | 9 | Sherlock Holmes, Dupin, Padre Brown, Edwin Drood |
 | 🕵️ Suspense policial | 6 | O Quarto Amarelo, Arsène Lupin, Um Estudo em Vermelho |
-| 🪄 Realismo mágico | 3 | O Mestre e Margarida, Macunaíma, O Alienista |
-| 🧠 Filosofia, poesia e épico | 12 | O Príncipe, Meditações, A Arte da Guerra, Fausto |
+| 🪄 Realismo mágico | 2 | O Mestre e Margarida, Macunaíma |
+| 🧠 Filosofia, poesia e épico | 13 | O Príncipe, Meditações, A Arte da Guerra, Fausto |
 
 - **Ler** — resumos em capítulos, com ideia-chave em cada bloco
 - **Ouvir** — áudio neural gratuito (Edge TTS) ou voz do aparelho
