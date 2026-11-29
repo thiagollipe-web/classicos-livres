@@ -25,7 +25,8 @@ export const toggleFavorite = async (slug: string): Promise<string[]> => {
   return next;
 };
 
-export const saveDownload = (d: Download) => set(`d:${d.slug}`, d);
+export const saveDownload = (d: Omit<Download, "savedAt"> & { savedAt?: number }) =>
+  set(`d:${d.slug}`, { ...d, savedAt: d.savedAt ?? Date.now() });
 export const getDownload = (slug: string) => get<Download>(`d:${slug}`);
 export const removeDownload = (slug: string) => del(`d:${slug}`);
 export const listDownloads = async (): Promise<Download[]> => {

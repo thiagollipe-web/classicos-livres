@@ -32,8 +32,17 @@ PWA em pt-BR com resumos originais de **132 clássicos em domínio público**. N
 
 - **Ler** — resumos em capítulos, com ideia-chave em cada bloco
 - **Ouvir** — áudio neural gratuito (Edge TTS) ou voz do aparelho
-- **Baixar** — PDF e EPUB com capa tipográfica e sumário navegável
-- **Offline** — PWA instalável, com service worker e downloads no aparelho
+- **Baixar** — PDF e EPUB com capa tipográfica e sumário navegável (conta gratuita)
+- **Offline** — PWA instalável, com service worker e downloads no aparelho (conta gratuita)
+
+## 🔐 Conta (Amazon Cognito)
+
+Cadastro gratuito por e-mail, com verificação por código. A leitura e o áudio continuam
+abertos; a conta libera os downloads em PDF, EPUB e TXT e o modo offline. As credenciais
+ficam no Amazon Cognito (região us-east-2); o site não tem banco de dados próprio.
+Configure o User Pool em `src/lib/auth-config.ts` (`userPoolId` e `userPoolClientId` —
+identificadores públicos, o app client não tem segredo). Política de privacidade em
+`src/app/privacidade/page.tsx` (LGPD).
 
 ## 🚀 Como rodar
 
