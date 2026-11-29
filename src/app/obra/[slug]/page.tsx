@@ -26,18 +26,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <header style={{ backgroundColor: b.coverColor }} className="px-5 pb-16 pt-28 text-white">
+      <header className="border-b-4 px-5 pb-16 pt-28" style={{ borderColor: b.coverColor }}>
         <div className="mx-auto grid max-w-[1500px] items-end gap-10 md:grid-cols-[auto_1fr]">
           <BookCover book={b} large />
           <div>
-            <p className="eyebrow text-white/80">{b.category} · {b.originalYear} · {b.language}</p>
-            <h1 className="mt-3 font-serif text-5xl font-bold leading-[.92] tracking-tight md:text-8xl">{b.title}</h1>
+            <p className="eyebrow">{b.category} · {b.originalYear} · {b.language}</p>
+            <h1 className="mt-3 font-serif text-5xl font-bold leading-[.95] tracking-tight md:text-8xl">{b.title}</h1>
             <p className="mt-3 text-xl italic">{b.author}</p>
-            <p className="mt-4 max-w-xl text-lg text-white/90">{b.description}</p>
-            <p className="mt-3 text-sm text-white/80">{b.readingTimeMinutes} min de leitura · {b.listeningTimeMinutes} min de áudio</p>
+            <p className="mt-4 max-w-xl text-lg text-muted">{b.description}</p>
+            <p className="mt-3 text-sm text-muted">{b.readingTimeMinutes} min de leitura · {b.listeningTimeMinutes} min de áudio</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <ActionButtons book={b} />
-              <Link href={`/obra/${b.slug}/ler`} className="rounded-full border border-white px-5 py-3 font-medium">Ler resumo</Link>
+              <Link href={`/obra/${b.slug}/ler`} className="rounded-full bg-accent px-5 py-3 font-medium text-white">Ler resumo</Link>
             </div>
           </div>
         </div>
@@ -54,8 +54,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <h2 id="blocks-h" className="font-serif text-3xl font-bold md:text-5xl">Ideias do resumo</h2>
           <ol className="mt-8 border-t border-white/20">
             {b.summary.map((s, i) => (
-              <li key={s.id} className="grid gap-2 border-b border-white/20 py-6 md:grid-cols-[6rem_1fr_1fr]">
-                <span className="font-serif text-4xl text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <li key={s.id} className="grid gap-2 border-b border-line py-6 md:grid-cols-[6rem_1fr_1fr]">
+                <span className="font-serif text-4xl text-brand">{String(i + 1).padStart(2, "0")}</span>
                 <strong className="font-serif text-2xl font-semibold">{s.title}</strong>
                 <em className="text-muted">{s.keyIdea}</em>
               </li>
@@ -63,7 +63,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </ol>
         </section>
 
-        <section aria-labelledby="pd-h" className="rounded-2xl bg-card p-6">
+        <section aria-labelledby="pd-h" className="rounded-2xl border border-line bg-card p-6">
           <h2 id="pd-h" className="font-serif text-2xl font-bold">Prova de domínio público</h2>
           <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-[10rem_1fr]">
             <dt className="font-semibold">Autor</dt><dd>{b.author}</dd>

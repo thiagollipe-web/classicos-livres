@@ -1,7 +1,7 @@
 // Service worker: app shell + cache dinâmico de páginas e assets. Áudio offline fica no IndexedDB (não aqui).
 // O site vive sob /classicos-livres no GitHub Pages, por isso todos os caminhos levam o prefixo.
 const BASE = "/classicos-livres";
-const CACHE = "classicos-v2";
+const CACHE = "classicos-v3";
 const SHELL = [`${BASE}/`, `${BASE}/biblioteca/`, `${BASE}/offline/`, `${BASE}/sobre/`];
 
 self.addEventListener("install", (e) => {

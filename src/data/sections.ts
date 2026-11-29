@@ -32,6 +32,20 @@ export const sections: Section[] = [
     href: "/biblioteca?secao=internacional",
   },
   {
+    id: "filosofia",
+    title: "Filosofia",
+    subtitle: "Platão, Aristóteles, Descartes, Kant, Nietzsche, Wittgenstein e os pensadores que mudaram o mundo.",
+    filter: (b) => b.category === "Filosofia",
+    href: "/biblioteca?secao=filosofia",
+  },
+  {
+    id: "ciencias-sociais",
+    title: "Ciências sociais",
+    subtitle: "Marx, Weber, Durkheim, Freud, Tocqueville e Gramsci — como a sociedade funciona e por que ela muda.",
+    filter: (b) => b.category === "Ciências sociais",
+    href: "/biblioteca?secao=ciencias-sociais",
+  },
+  {
     id: "terror",
     title: "Terror",
     subtitle: "Drácula, Frankenstein, Poe, Le Fanu e Henry James — para ler de luz acesa.",
@@ -68,9 +82,9 @@ export const sections: Section[] = [
   },
   {
     id: "pensamento",
-    title: "Filosofia e estratégia",
-    subtitle: "Maquiavel, Marco Aurélio, Sun Tzu, Goethe e os clássicos do pensamento.",
-    filter: (b) => ["Filosofia", "Estratégia", "Poesia", "Épico", "História", "Teatro", "Conto"].includes(b.category),
+    title: "Estratégia, poesia e épico",
+    subtitle: "Maquiavel, Sun Tzu, Goethe, Homero e os clássicos do pensamento em verso e prosa.",
+    filter: (b) => ["Estratégia", "Poesia", "Épico", "História", "Teatro", "Conto"].includes(b.category),
     href: "/biblioteca?secao=pensamento",
   },
 ];

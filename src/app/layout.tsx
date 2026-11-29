@@ -4,20 +4,21 @@ import "./globals.css";
 import { PlayerProvider } from "@/components/PlayerProvider";
 import { PlayerBar } from "@/components/PlayerBar";
 import { SWRegister } from "@/components/SWRegister";
+import { Logo } from "@/components/Logo";
 import { catalog } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: { default: "Clássicos Livres", template: "%s · Clássicos Livres" },
-  description: "Resumos dos grandes clássicos em domínio público, para ler, ouvir e baixar em PDF ou EPUB. Grátis, para sempre.",
+  description: "As grandes ideias em 15 minutos: resumos dos clássicos da literatura, da filosofia e das ciências sociais em domínio público, para ler, ouvir e baixar em PDF ou EPUB. Grátis, para sempre.",
 };
-export const viewport: Viewport = { themeColor: "#0C0E0D" };
+export const viewport: Viewport = { themeColor: "#FAF6EE" };
 
 const nav = [
   { href: "/biblioteca", label: "Obras" },
   { href: "/biblioteca?origem=Brasil", label: "Brasileira" },
   { href: "/biblioteca?origem=Rússia", label: "Russa" },
-  { href: "/biblioteca?categoria=Terror", label: "Terror" },
-  { href: "/biblioteca?categoria=Fantasia", label: "Fantasia" },
+  { href: "/biblioteca?secao=filosofia", label: "Filosofia" },
+  { href: "/biblioteca?secao=ciencias-sociais", label: "Ciências sociais" },
   { href: "/sobre", label: "Sobre" },
 ];
 
@@ -28,17 +29,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PlayerProvider>
           <SWRegister />
           <header className="absolute inset-x-0 top-0 z-20">
-            <div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-5">
-              <Link href="/" className="whitespace-nowrap font-serif text-base font-bold tracking-tight md:text-lg">Clássicos<span className="text-accent">.</span>Livres</Link>
-              <nav aria-label="Principal" className="flex gap-4 whitespace-nowrap text-sm md:gap-6">
-                {nav.map((n) => <Link key={n.href} href={n.href} className="underline-offset-8 hover:underline">{n.label}</Link>)}
+            <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-4">
+              <Link href="/" aria-label="Clássicos Livres — página inicial"><Logo /></Link>
+              <nav aria-label="Principal" className="flex gap-4 overflow-x-auto whitespace-nowrap text-sm [scrollbar-width:none] md:gap-6">
+                {nav.map((n) => <Link key={n.href} href={n.href} className="py-2 underline-offset-8 hover:text-brand hover:underline">{n.label}</Link>)}
               </nav>
             </div>
           </header>
           <main>{children}</main>
-          <footer className="mx-auto max-w-[1500px] px-5 py-16 text-sm text-muted">
-            <p>Resumos originais · {catalog.length} obras em domínio público · literatura brasileira, russa e internacional · sem cadastro, sem anúncios.</p>
-            <p className="mt-2"><Link href="/biblioteca?origem=Brasil" className="hover:underline">Brasileira</Link> · <Link href="/biblioteca?origem=Rússia" className="hover:underline">Russa</Link> · <Link href="/biblioteca?categoria=Terror" className="hover:underline">Terror</Link> · <Link href="/biblioteca?categoria=Fantasia" className="hover:underline">Fantasia</Link> · <Link href="/sobre" className="hover:underline">Sobre o projeto</Link></p>
+          <footer className="bg-dark text-[#faf6ee]">
+            <div className="mx-auto max-w-[1500px] px-5 py-16 text-sm">
+              <p>Resumos originais · {catalog.length} obras em domínio público · literatura brasileira, russa e internacional, filosofia e ciências sociais · sem cadastro, sem anúncios.</p>
+              <p className="mt-2 text-white/70">
+                <Link href="/biblioteca?origem=Brasil" className="hover:underline">Brasileira</Link> ·{" "}
+                <Link href="/biblioteca?origem=Rússia" className="hover:underline">Russa</Link> ·{" "}
+                <Link href="/biblioteca?secao=filosofia" className="hover:underline">Filosofia</Link> ·{" "}
+                <Link href="/biblioteca?secao=ciencias-sociais" className="hover:underline">Ciências sociais</Link> ·{" "}
+                <Link href="/sobre" className="hover:underline">Sobre o projeto</Link>
+              </p>
+            </div>
           </footer>
           <PlayerBar />
         </PlayerProvider>

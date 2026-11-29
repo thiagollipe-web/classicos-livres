@@ -27,7 +27,7 @@ export function Library({ books, categories, origins }: { books: Book[]; categor
     return sort === "az" ? [...out].sort((a, b) => a.title.localeCompare(b.title, "pt")) : out;
   }, [books, q, cat, origin, lang, sort, secao]);
 
-  const field = "rounded-full border border-white/25 bg-card px-4 py-3";
+  const field = "rounded-full border border-line bg-card px-4 py-3";
   return (
     <section aria-labelledby="lib-h" className="mx-auto max-w-[1500px] px-5 pb-10 pt-28">
       <h1 id="lib-h" className="font-serif text-5xl font-bold tracking-tight md:text-8xl">Todas as obras</h1>
