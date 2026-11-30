@@ -10,7 +10,6 @@ export function PlayerBar() {
   const p = usePlayer();
   if (!p.book) return null;
   const { book } = p;
-  const speech = p.mode === "speech";
   const sel = "rounded border border-white/40 bg-green px-1 py-1 text-xs text-white";
   return (
     <section aria-label="Player de áudio" className="fixed inset-x-0 bottom-14 z-30 bg-green px-3 py-2 text-white shadow-2xl md:bottom-0">
@@ -18,13 +17,13 @@ export function PlayerBar() {
         <div className="min-w-0 flex-1 basis-40">
           <p className="truncate text-sm font-semibold">{book.title}</p>
           <p className="truncate text-xs opacity-80">
-            {speech ? "Voz do seu aparelho" : `Voz Neural · ${book.audio.narrator}`}
+            {`Voz Neural · ${book.audio.narrator}`}
             {p.sleepLeft !== null && ` · dorme em ${fmtTime(p.sleepLeft)}`}{p.sleepEnd && " · dorme no fim do bloco"}
           </p>
         </div>
-        <button onClick={() => p.skip(-15)} aria-label={speech ? "Bloco anterior" : "Voltar 15 segundos"} className="p-2"><RotateCcw size={20} /></button>
+        <button onClick={() => p.skip(-15)} aria-label="Voltar 15 segundos" className="p-2"><RotateCcw size={20} /></button>
         <button onClick={p.toggle} aria-label={p.playing ? "Pausar" : "Tocar"} className="rounded-full bg-accent p-3 text-black">{p.playing ? <Pause size={22} /> : <Play size={22} />}</button>
-        <button onClick={() => p.skip(15)} aria-label={speech ? "Próximo bloco" : "Avançar 15 segundos"} className="p-2"><RotateCw size={20} /></button>
+        <button onClick={() => p.skip(15)} aria-label="Avançar 15 segundos" className="p-2"><RotateCw size={20} /></button>
         <label className="flex flex-1 basis-48 items-center gap-2 text-xs">
           <span>{fmtTime(p.pos)}</span>
           <input type="range" min={0} max={Math.max(1, p.dur)} value={Math.min(p.pos, p.dur || 1)} onChange={(e) => p.seek(Number(e.target.value))} aria-label="Progresso do áudio" className="w-full accent-[#F5C518]" />
@@ -36,8 +35,8 @@ export function PlayerBar() {
             <option value="">Sono: off</option>{SLEEP.map((m) => <option key={m} value={m}>{m} min</option>)}<option value="end">Fim do bloco</option>
           </select></label>
         {book.audio.summaryMp3Url && (
-          <button onClick={() => p.play(book, { mode: speech ? "mp3" : "speech" })} className="rounded border border-white/40 px-2 py-1 text-xs">
-            {speech ? "Usar voz neural" : "Usar voz do aparelho"}
+          <button onClick={() => p.play(book, { block: 0 })} className="rounded border border-white/40 px-2 py-1 text-xs">
+            Ouvir do início
           </button>
         )}
         {!p.playing && p.pos === 0 && p.next && <button onClick={() => p.play(p.next!)} className="text-xs underline">Próximo: {p.next.title}</button>}

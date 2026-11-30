@@ -5,11 +5,13 @@ import { catalog } from "@/data/catalog";
 import { addListened, getDownload, getProgress, patchProgress } from "@/lib/store";
 import { withBase } from "@/lib/site";
 
-type Mode = "mp3" | "speech";
+// Player só de áudio neural (MP3). Não há fallback para a voz do aparelho
+// (Web Speech API): obra sem MP3 simplesmente não toca — o botão de ouvir
+// fica desabilitado com o aviso "Áudio natural em breve".
 type Ctx = {
-  book: Book | null; playing: boolean; pos: number; dur: number; rate: number; mode: Mode; block: number;
+  book: Book | null; playing: boolean; pos: number; dur: number; rate: number; block: number;
   next: Book | null; sleepLeft: number | null;
-  play: (b: Book, opts?: { block?: number; mode?: Mode }) => Promise<void>;
+  play: (b: Book, opts?: { block?: number }) => Promise<void>;
   toggle: () => void; seek: (s: number) => void; skip: (d: number) => void;
   setRate: (r: number) => void; setSleep: (min: number | "end" | null) => void; sleepEnd: boolean;
 };
@@ -21,7 +23,6 @@ export const usePlayer = () => {
 };
 
 const words = (t: string) => t.split(/\s+/).length;
-const WPS = 2.5; // palavras por segundo na voz do aparelho em 1x
 const blockStarts = (b: Book) => { let a = 0; return b.summary.map((s) => { const r = a; a += words(s.text) + 10; return r; }); };
 
 export function PlayerProvider({ children }: { children: React.ReactNode }) {
@@ -30,7 +31,6 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const sleepTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sleepTick = useRef<ReturnType<typeof setInterval> | null>(null);
   const [book, setBook] = useState<Book | null>(null);
-  const [mode, setMode] = useState<Mode>("mp3");
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const [dur, setDur] = useState(0);
@@ -38,7 +38,6 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [block, setBlock] = useState(0);
   const [sleepLeft, setSleepLeft] = useState<number | null>(null);
   const [sleepEnd, setSleepEnd] = useState(false);
-  const speechIdx = useRef(0);
   const rateRef = useRef(1);
   const sleepEndRef = useRef(false);
 
@@ -46,26 +45,6 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     if (!book) return null;
     return catalog[(catalog.findIndex((b) => b.slug === book.slug) + 1) % catalog.length];
   }, [book]);
-
-  const stopSpeech = () => typeof speechSynthesis !== "undefined" && speechSynthesis.cancel();
-
-  const speakFrom = useCallback((b: Book, i: number) => {
-    stopSpeech();
-    if (i >= b.summary.length) { setPlaying(false); return; }
-    speechIdx.current = i;
-    setBlock(i);
-    const u = new SpeechSynthesisUtterance(`${b.summary[i].title}. ${b.summary[i].text}`);
-    u.lang = "pt-BR";
-    u.rate = rateRef.current;
-    const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith("pt-br"));
-    if (voice) u.voice = voice;
-    u.onend = () => {
-      if (sleepEndRef.current) { sleepEndRef.current = false; setSleepEnd(false); setPlaying(false); return; }
-      speakFrom(b, i + 1);
-    };
-    speechSynthesis.speak(u);
-    setPlaying(true);
-  }, []);
 
   const clearSleep = () => {
     if (sleepTimer.current) clearTimeout(sleepTimer.current);
@@ -76,57 +55,47 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const pause = useCallback(() => {
     audio.current?.pause();
-    if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
     setPlaying(false);
   }, []);
 
   const play: Ctx["play"] = useCallback(async (b, opts) => {
+    // Sem MP3 neural, não toca nada: nunca usar a voz do aparelho.
+    if (!b.audio.summaryMp3Url) return;
     const a = audio.current!;
-    stopSpeech();
     a.pause();
-    const useMp3 = !!b.audio.summaryMp3Url && opts?.mode !== "speech";
     setBook(b);
-    setMode(useMp3 ? "mp3" : "speech");
+    setBlock(opts?.block ?? 0);
     const prog = await getProgress(b.slug);
-    if (useMp3) {
-      if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
-      const dl = await getDownload(b.slug);
-      blobUrl.current = dl?.mp3 ? URL.createObjectURL(dl.mp3) : null;
-      a.src = blobUrl.current ?? b.audio.summaryMp3Url!;
-      const starts = blockStarts(b);
-      const total = starts[starts.length - 1] + words(b.summary[b.summary.length - 1].text);
-      const startAt = opts?.block != null ? (starts[opts.block] / total) * b.audio.durationSeconds : prog.audioPos;
-      a.playbackRate = rateRef.current;
-      a.onloadedmetadata = () => { setDur(a.duration); a.currentTime = startAt; };
-      await a.play().catch(() => setPlaying(false));
-    } else {
-      setDur(b.audio.durationSeconds);
-      speakFrom(b, opts?.block ?? (Math.floor((prog.audioPos / b.audio.durationSeconds) * b.summary.length) || 0));
-    }
-  }, [speakFrom]);
+    if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
+    const dl = await getDownload(b.slug);
+    blobUrl.current = dl?.mp3 ? URL.createObjectURL(dl.mp3) : null;
+    a.src = blobUrl.current ?? b.audio.summaryMp3Url!;
+    const starts = blockStarts(b);
+    const total = starts[starts.length - 1] + words(b.summary[b.summary.length - 1].text);
+    const startAt = opts?.block != null ? (starts[opts.block] / total) * b.audio.durationSeconds : prog.audioPos;
+    a.playbackRate = rateRef.current;
+    a.onloadedmetadata = () => { setDur(a.duration); a.currentTime = startAt; };
+    await a.play().catch(() => setPlaying(false));
+  }, []);
 
   const toggle = () => {
     if (!book) return;
     if (playing) return pause();
-    if (mode === "mp3") audio.current?.play();
-    else speakFrom(book, speechIdx.current);
+    audio.current?.play();
     setPlaying(true);
   };
 
   const seek = (s: number) => {
-    if (!book) return;
-    if (mode === "mp3" && audio.current) audio.current.currentTime = s;
-    else speakFrom(book, Math.min(book.summary.length - 1, Math.floor((s / Math.max(1, dur)) * book.summary.length)));
+    if (!book || !audio.current) return;
+    audio.current.currentTime = Math.max(0, Math.min(dur, s));
   };
   const skip = (d: number) => {
     if (!book) return;
-    if (mode === "mp3") seek(Math.max(0, Math.min(dur, pos + d)));
-    else speakFrom(book, Math.max(0, speechIdx.current + (d > 0 ? 1 : -1))); // voz do aparelho: pula de bloco
+    seek(Math.max(0, Math.min(dur, pos + d)));
   };
   const setRate = (r: number) => {
     rateRef.current = r; setRateState(r);
     if (audio.current) audio.current.playbackRate = r;
-    if (mode === "speech" && book && playing) speakFrom(book, speechIdx.current);
   };
   const setSleep = (m: number | "end" | null) => {
     clearSleep(); sleepEndRef.current = false; setSleepEnd(false);
@@ -159,14 +128,6 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     return () => { a.removeEventListener("timeupdate", onTime); a.removeEventListener("ended", onEnd); };
   }, [book]);
 
-  // posição aproximada na voz do aparelho (por bloco)
-  useEffect(() => {
-    if (mode !== "speech" || !book) return;
-    const starts = blockStarts(book);
-    setPos(starts[block] / WPS / rate);
-    patchProgress(book.slug, { audioPos: (block / book.summary.length) * book.audio.durationSeconds });
-  }, [block, mode, book, rate]);
-
   // Media Session
   useEffect(() => {
     if (!book || !("mediaSession" in navigator)) return;
@@ -181,9 +142,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     h.setActionHandler("seekbackward", () => skip(-15));
     h.setActionHandler("seekforward", () => skip(15));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [book, playing, mode, pos]);
+  }, [book, playing, pos]);
 
-  const value: Ctx = { book, playing, pos, dur, rate, mode, block, next, sleepLeft, sleepEnd, play, toggle, seek, skip, setRate, setSleep };
+  const value: Ctx = { book, playing, pos, dur, rate, block, next, sleepLeft, sleepEnd, play, toggle, seek, skip, setRate, setSleep };
   return (
     <PlayerCtx.Provider value={value}>
       {children}

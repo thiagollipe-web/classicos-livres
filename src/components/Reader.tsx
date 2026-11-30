@@ -10,14 +10,16 @@ const SIZES = ["text-base", "text-lg", "text-xl", "text-2xl"];
 
 export function Reader({ book }: { book: Book }) {
   const { play } = usePlayer();
-  const [theme, setTheme] = useState<Theme>("escuro");
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "escuro";
+    const t = localStorage.getItem("reader-theme") as Theme | null;
+    return t && t in THEMES ? t : "escuro";
+  });
   const [size, setSize] = useState(1);
   const [read, setRead] = useState<string[]>([]);
 
   useEffect(() => {
     getProgress(book.slug).then((p) => setRead(p.readBlocks));
-    const t = localStorage.getItem("reader-theme") as Theme | null;
-    if (t && t in THEMES) setTheme(t);
   }, [book.slug]);
 
   const mark = async (id: string) => {
@@ -48,7 +50,11 @@ export function Reader({ book }: { book: Book }) {
             <p className="mt-2">{s.text}</p>
             <p className="mt-3 border-l-4 border-[#F5C518] bg-black/5 p-3 font-medium">Ideia-chave: {s.keyIdea}</p>
             <div className="mt-2 flex gap-2">
-              <button className={btn} onClick={() => play(book, { block: i })}>Ouvir este bloco</button>
+              {book.audio.summaryMp3Url ? (
+                <button className={btn} onClick={() => play(book, { block: i })}>Ouvir este bloco</button>
+              ) : (
+                <button className={btn} disabled title="A narração natural desta obra ainda está sendo preparada">Áudio natural em breve</button>
+              )}
               <button className={btn} aria-pressed={read.includes(s.id)} onClick={() => mark(s.id)}>{read.includes(s.id) ? "Lido ✓" : "Marcar como lido"}</button>
             </div>
           </section>

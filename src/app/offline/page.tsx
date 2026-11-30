@@ -18,7 +18,21 @@ export default function Page() {
     const [l, p] = [await getListened(), await allProgress()];
     setStats({ min: Math.round(Object.values(l).reduce((a, b) => a + b, 0) / 60), done: Object.values(p).filter((x) => x.done).length, streak: streakDays(l) });
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const dls = await listDownloads();
+      const favs = await getFavorites();
+      const [l, p] = [await getListened(), await allProgress()];
+      if (!alive) return;
+      setDls(dls);
+      setFavs(favs);
+      setStats({ min: Math.round(Object.values(l).reduce((a, b) => a + b, 0) / 60), done: Object.values(p).filter((x) => x.done).length, streak: streakDays(l) });
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const book = (slug: string) => catalog.find((b) => b.slug === slug)!;
   return (
@@ -38,7 +52,9 @@ export default function Page() {
                 <Link href={`/obra/${d.slug}`} className="font-medium underline">{d.title}</Link>
                 <span className="text-sm text-muted">{d.bytes ? fmtBytes(d.bytes) : "só texto"}</span>
                 <span className="flex gap-2">
-                  <button className="rounded border border-brand px-3 py-1 text-sm" onClick={() => play(book(d.slug))}>Ouvir</button>
+                  {book(d.slug).audio.summaryMp3Url && (
+                    <button className="rounded border border-brand px-3 py-1 text-sm" onClick={() => play(book(d.slug))}>Ouvir</button>
+                  )}
                   <button className="rounded border border-brand px-3 py-1 text-sm" onClick={async () => { await removeDownload(d.slug); load(); }}>Excluir</button>
                 </span>
               </li>
